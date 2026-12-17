@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skin Head → Resource Pack</title>
+<meta name="claude:search" content="Tool that takes a Minecraft skin PNG (64x64, 64x32 or 128x128), cuts out the head and builds a Java Edition resource pack zip with the head as a block texture, plus pack.png and pack.mcmeta. Also called skin to texture pack maker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="skin-head.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="script.js" defer></script>
+<script src="skin-head.js" defer></script>
+</head>
+<body>
+
+  <!-- Menu toggle -->
+  <button class="mc-button menu-toggle" id="toggleBtn" aria-label="Open menu" aria-expanded="true">☰</button>
+  <div class="sidebar-backdrop" id="backdrop"></div>
+
+  <!-- Sidebar: docked on desktop, slide-in on mobile -->
+  <aside class="mc-sidebar" id="sidebar">
+    <h2 class="sidebar-title">Game Menu</h2>
+    <a class="mc-button" href="index.html">Home</a>
+    <a class="mc-button" href="rp.html">Resource Packs</a>
+    <a href="Skin_Head_to_Resource_Pack.html" style="display:contents"><button class="mc-button" disabled>Note Block Head Customizer</button></a>
+  </aside>
+
+  <main class="content top">
+    <h1 class="centre">Skin Head → Resource Pack</h1>
+
+    <div class="tool">
+      <p class="tool-sub">Upload a Minecraft skin (64×64, 64×32 or 128×128). Get a Java resource pack to use with <a href="https://www.curseforge.com/minecraft/texture-packs/java-redstone">Java Redstone+</a> or Bare Redstone+ [JE] to add custom head texture to Note Blocks and Player Heads.</p>
+
+      <div class="mc-card tool-panel">
+        <label for="fname">Fetch a skin by name</label>
+        <div class="row">
+          <select id="ftype" class="ftype" aria-label="Skin source"><option value="java">Java</option><option value="bedrock">Bedrock</option></select>
+          <input type="text" id="fname" placeholder="Username / gamertag" autocapitalize="off" autocomplete="off">
+        </div>
+        <button id="fetchBtn" class="mc-button green" type="button">Fetch skin</button>
+        <div class="tool-hint">Needs internet access to skin services. If it fails, download the skin and upload it below.</div>
+      </div>
+
+      <p class="tool-or">OR</p>
+
+      <div class="mc-card tool-panel">
+        <div class="drop" id="drop">Tap to choose a skin PNG, or drop it here</div>
+        <input type="file" id="file" accept="image/png" hidden>
+        <div class="prev">
+          <canvas id="skinPrev" width="64" height="64"></canvas>
+          <canvas id="headPrev" width="16" height="16"></canvas>
+        </div>
+        <div id="msg"></div>
+      </div>
+
+      <div class="mc-card tool-panel">
+        <label class="chk"><input type="checkbox" id="hat" checked> Include hat/overlay layer</label>
+        <label class="chk"><input type="checkbox" id="steve" checked> Also add the skin for the Player Head block</label>
+        <div class="row">
+          <div><label for="size">Texture size (px)</label>
+            <select id="size"><option>16</option><option>32</option><option>64</option><option>128</option></select></div>
+          <div><label for="ver">Minecraft version</label>
+            <select id="ver"></select></div>
+        </div>
+      </div>
+
+      <button id="go" class="mc-button green" disabled>Download resource pack (.zip)</button>
+
+      <div class="mc-card tool-panel tree">
+        Head Pack.zip<br>
+        ├ pack.mcmeta<br>
+        ├ pack.png<br>
+        └ assets/minecraft/textures/<br>
+        &nbsp;&nbsp;&nbsp;├ block/nb/head.png<br>
+        &nbsp;&nbsp;&nbsp;└ entity/player/slim/steve.png
+      </div>
+
+      <p class="tool-foot">This website was made using AI. I don't know HTML.</p>
+    </div>
+  </main>
+
+</body>
+</html>

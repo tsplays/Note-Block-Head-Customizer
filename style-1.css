@@ -1,0 +1,327 @@
+/* ===== Font ===== */
+@font-face {
+  font-family: 'MinecraftCustom';
+  src: url('fonts/MinecraftTen.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+
+body, .mc-button {
+  font-family: 'MinecraftCustom', monospace;
+}
+
+body {
+  margin: 0;
+  background-color: #2b2b2b;
+  color: #ffffff;
+  font-size: 18px;
+  overflow-x: hidden;
+}
+
+/* Page content area (everything right of the sidebar on desktop) */
+.content {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px 24px;
+}
+
+.centre {
+  margin: 0;
+  text-align: center;
+  font-size: 40px;
+  text-shadow: 3px 3px 0 #3f3f3f;
+}
+
+/* Pages whose heading should sit at the top instead of being centered */
+.content.top {
+  justify-content: flex-start;
+}
+
+/* ===== Buttons ===== */
+.mc-button {
+  font-size: 24px;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #3f3f3f;
+  background-color: #7d7d7d;
+  border: 2px solid #000000;
+  padding: 10px 30px;
+  min-width: 260px;
+  cursor: pointer;
+  outline: none;
+  box-shadow:
+    inset 3px 3px 0 #b5b5b5,
+    inset -3px -3px 0 #545454;
+}
+
+.mc-button:hover {
+  background-color: #6b799c;
+  color: #ffffa0;
+  text-shadow: 2px 2px 0 #3f3f15;
+  box-shadow:
+    inset 3px 3px 0 #9aa8cc,
+    inset -3px -3px 0 #495470;
+}
+
+.mc-button:active {
+  background-color: #595959;
+  box-shadow:
+    inset 3px 3px 0 #3a3a3a,
+    inset -3px -3px 0 #8c8c8c;
+  padding-top: 12px;
+  padding-bottom: 8px;
+}
+
+.mc-button:focus-visible {
+  outline: 3px solid #ffffa0;
+  outline-offset: 2px;
+}
+
+/* Disabled (e.g. the current page in the sidebar) */
+.mc-button:disabled {
+  background-color: #4a4a4a;
+  color: #9a9a9a;
+  text-shadow: none;
+  cursor: default;
+  box-shadow:
+    inset 3px 3px 0 #5f5f5f,
+    inset -3px -3px 0 #383838;
+}
+
+/* Green button */
+.mc-button.green {
+  background-color: #3c8527;
+  text-shadow: 2px 2px 0 #1e4213;
+  box-shadow:
+    inset 3px 3px 0 #63a84f,
+    inset -3px -3px 0 #255717;
+}
+
+.mc-button.green:hover {
+  background-color: #4a9e32;
+  color: #ffffff;
+  box-shadow:
+    inset 3px 3px 0 #78bd64,
+    inset -3px -3px 0 #2e6b1d;
+}
+
+.mc-button.green:active {
+  background-color: #2c631c;
+  box-shadow:
+    inset 3px 3px 0 #1c4211,
+    inset -3px -3px 0 #52943f;
+}
+
+/* ===== Menu toggle (all screen sizes) ===== */
+.menu-toggle {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  min-width: auto;
+  padding: 6px 14px;
+  z-index: 1001;
+}
+
+/* ===== Sidebar ===== */
+.mc-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  background-color: #2b2b2b;
+  border-right: 4px solid #000000;
+  box-shadow:
+    inset 4px 4px 0 #ffffff,
+    inset -4px -4px 0 #555555;
+  padding: 70px 15px 20px;
+  display: flex;
+  transition: transform 0.2s steps(4);
+  flex-direction: column;
+  gap: 12px;
+  z-index: 1000;
+}
+
+.sidebar-title {
+  color: #111111;
+  font-size: 26px;
+  margin: 0 0 8px 4px;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.mc-sidebar .mc-button {
+  min-width: 100%;
+  font-size: 20px;
+  padding: 8px 15px;
+}
+
+/* Dim backdrop behind the open sidebar (mobile) */
+.sidebar-backdrop {
+  display: none;
+}
+
+/* ===== Resource pack cards ===== */
+.mc-card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.mc-card {
+  width: 260px;
+  background-color: #2b2b2b;
+  border: 3px solid #000000;
+  box-shadow:
+    inset 3px 3px 0 #ffffff,
+    inset -3px -3px 0 #555555;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #111111;
+}
+
+.mc-card-slot {
+  aspect-ratio: 1 / 1;
+  background-color: #8b8b8b;
+  border: 2px solid;
+  border-color: #373737 #ffffff #ffffff #373737; /* inset inventory-slot look */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mc-card-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.mc-card-title {
+  margin: 0;
+  font-size: 20px;
+  color: #000000;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.mc-card-desc {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #1e1e1e;
+  flex-grow: 1;
+}
+
+/* The fix: the button fills the card's inner width instead of overflowing it */
+.mc-card .mc-button {
+  width: 100%;
+  min-width: 0;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* =====================================================
+   DESKTOP (769px and up): sidebar starts open and docked;
+   the toggle button collapses / reopens it
+   ===================================================== */
+@media (min-width: 769px) {
+  .content {
+    margin-left: 260px;          /* make room for the docked sidebar */
+    padding: 60px 48px;
+    transition: margin-left 0.2s steps(4);
+  }
+
+  body.sidebar-closed .mc-sidebar {
+    transform: translateX(-100%);
+  }
+
+  body.sidebar-closed .content {
+    margin-left: 0;
+  }
+
+  .mc-card-grid {
+    max-width: 960px;
+  }
+
+  /* Wider cards on desktop */
+  .mc-card {
+    width: 420px;
+    padding: 20px;
+  }
+
+  /* Landscape preview so a wider card doesn't get very tall */
+  .mc-card-slot {
+    aspect-ratio: 16 / 9;
+  }
+
+  .mc-card-title {
+    font-size: 24px;
+  }
+
+  .mc-card-desc {
+    font-size: 18px;
+  }
+}
+
+/* =====================================================
+   MOBILE (768px and down): sidebar slides in from the hamburger
+   ===================================================== */
+@media (max-width: 768px) {
+  .mc-sidebar {
+    width: min(280px, 82vw);
+    padding-top: 70px;           /* clear the hamburger button */
+    transform: translateX(-100%);
+    transition: transform 0.2s steps(4);
+  }
+
+  .mc-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop.show {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 999;
+  }
+
+  .content {
+    justify-content: flex-start;
+    padding: 80px 16px 40px;     /* clear the hamburger button */
+  }
+
+  .centre {
+    font-size: 28px;
+  }
+
+  /* Big, full-width, thumb-friendly buttons */
+  .content > .mc-button {
+    width: 100%;
+    max-width: 360px;
+    min-width: 0;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .mc-card-grid {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .mc-card {
+    width: 100%;
+    max-width: 360px;
+  }
+}

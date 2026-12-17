@@ -1,0 +1,154 @@
+/* Extra styles for Skin_Head_to_Resource_Pack.html (loads after style.css) */
+
+/* Sidebar links that are <a> instead of <button> */
+a.mc-button {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+}
+
+.tool {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tool-sub {
+  margin: 0;
+  color: #b5b5b5;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.tool-sub a { color: #ffffa0; }
+
+.tool-or {
+  margin: 0;
+  text-align: center;
+  color: #b5b5b5;
+}
+
+/* Panels reuse the site's .mc-card look but fill the tool column */
+.mc-card.tool-panel {
+  width: 100%;
+  max-width: none;
+  padding: 16px;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+/* ----- Form controls ----- */
+.tool label {
+  display: block;
+  font-size: 15px;
+  color: #c6c6c6;
+  margin: 12px 0 4px;
+}
+.tool label:first-child { margin-top: 0; }
+
+.tool input[type=text],
+.tool select {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid;
+  border-color: #373737 #ffffff #ffffff #373737; /* inset slot look */
+  border-radius: 0;
+  background: #1a1a1a;
+  color: #ffffff;
+  font: inherit;
+}
+.tool input[type=text]:focus-visible,
+.tool select:focus-visible {
+  outline: 3px solid #ffffa0;
+  outline-offset: 2px;
+}
+
+.tool .row { display: flex; gap: 10px; }
+.tool .row > * { flex: 1; }
+.tool .row > .ftype { flex: 0 0 38%; }
+
+.tool label.chk {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-size: 16px;
+  margin-top: 12px;
+}
+.tool label.chk:first-child { margin-top: 0; }
+.tool input[type=checkbox] {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: #3c8527;
+}
+
+.tool-hint {
+  font-size: 14px;
+  color: #b5b5b5;
+  margin-top: 8px;
+}
+#fetchBtn { margin-top: 10px; }
+
+/* ----- Drop zone + previews ----- */
+.tool .drop {
+  border: 3px dashed #7d7d7d;
+  padding: 22px;
+  text-align: center;
+  color: #b5b5b5;
+  cursor: pointer;
+}
+.tool .drop.on { border-color: #ffffa0; color: #ffffa0; }
+
+.tool .prev {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+}
+#skinPrev, #headPrev {
+  display: none;               /* script.js switches them on */
+  width: 128px;
+  height: 128px;
+  image-rendering: pixelated;
+  border: 2px solid #000000;
+  background: repeating-conic-gradient(#8883 0 25%, transparent 0 50%) 0 0 / 12px 12px;
+}
+#msg {
+  font-size: 15px;
+  color: #b5b5b5;
+  margin-top: 10px;
+  min-height: 20px;
+}
+
+/* ----- Download button (sits outside a card) ----- */
+.tool > .mc-button { width: 100%; min-width: 0; }
+
+/* Disabled must beat the green button colours */
+.tool .mc-button:disabled,
+.tool .mc-button:disabled:hover,
+.tool .mc-button:disabled:active {
+  background-color: #4a4a4a;
+  color: #9a9a9a;
+  text-shadow: none;
+  cursor: not-allowed;
+  box-shadow:
+    inset 3px 3px 0 #5f5f5f,
+    inset -3px -3px 0 #383838;
+}
+
+/* ----- Folder tree ----- */
+.mc-card.tool-panel.tree {
+  font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace;
+  color: #b5b5b5;
+}
+
+.tool-foot {
+  margin: 0;
+  font-size: 14px;
+  color: #8a8a8a;
+  text-align: center;
+}
